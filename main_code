@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alex Morgan | Portfolio</title>
+  <link rel="stylesheet" href="portfolio.css">
+  <style>
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-header {
+  width: min(1120px, 90%);
+  margin: auto;
+  min-height: 82px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.logo span,
+.hero h1 span {
+  color: var(--green);
+}
+
+.site-header nav {
+  display: flex;
+  gap: 32px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.site-header nav a:hover,
+.project-card a:hover {
+  color: var(--green);
+}
+
+.hero {
+  width: min(1120px, 90%);
+  min-height: 600px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 50px;
+  padding: 55px 0 80px;
+}
+
+.eyebrow {
+  margin: 0 0 16px;
+  color: var(--green);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+.hero h1 {
+  max-width: 630px;
+  margin-bottom: 22px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(3rem, 6vw, 5.3rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.intro {
+  max-width: 500px;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 25px;
+  margin-top: 16px;
+  padding: 15px 21px;
+  border-radius: 5px;
+  background: var(--ink);
+  color: white;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.button:hover {
+  background: var(--green);
+}
+
+.hero-art {
+  position: relative;
+  min-height: 405px;
+  overflow: hidden;
+  border-radius: 48% 48% 8px 8px;
+  background: #dce5d6;
+}
+
+.art-circle {
+  position: absolute;
+  width: 255px;
+  height: 255px;
+  top: 50px;
+  left: 50%;
+  border-radius: 50%;
+  background: #a5b79d;
+  transform: translateX(-50%);
+}
+
+.art-circle::before {
+  content: "";
+  position: absolute;
+  width: 145px;
+  height: 205px;
+  top: 76px;
+  left: 55px;
+  border-radius: 48% 48% 15% 15%;
+  background: #d4a384;
+  box-shadow: 0 -44px 0 -5px #353c35;
+}
+
+.art-circle::after {
+  content: "";
+  position: absolute;
+  width: 205px;
+  height: 100px;
+  bottom: -75px;
+  left: 25px;
+  border-radius: 50% 50% 0 0;
+  background: #577a61;
+}
+
+.art-card {
+  position: absolute;
+  right: 24px;
+  bottom: 35px;
+  padding: 19px 22px;
+  background: var(--paper);
+  box-shadow: 0 10px 30px #24312820;
+  transform: rotate(4deg);
+}
+
+.art-sparkle {
+  color: #d18b61;
+  font-size: 1.5rem;
+}
+
+.art-card p {
+  margin: 6px 0 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.15rem;
+  line-height: 1.15;
+}
+
+.art-caption {
+  position: absolute;
+  bottom: 14px;
+  left: 22px;
+  color: #46554a;
+  font-size: 0.76rem;
+}
+
+.section {
+  width: min(1120px, 90%);
+  margin: auto;
+  padding: 90px 0;
+}
+
+.about {
+  max-width: 790px;
+  margin-left: max(5%, calc((100% - 1120px) / 2));
+}
+
+.about h2,
+.section-heading h2,
+.contact h2 {
+  margin-bottom: 18px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2.1rem, 4vw, 3.3rem);
+  line-height: 1.1;
+}
+
+.about > p:last-child {
+  max-width: 690px;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.projects {
+  padding-top: 45px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 30px;
+}
+
+.project-count {
+  padding-bottom: 22px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.project-card {
+  min-height: 310px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  border-radius: 8px;
+}
+
+.project-one {
+  background: #d8e1d4;
+}
+
+.project-two {
+  background: #eedfc9;
+}
+
+.project-three {
+  background: #e7dce9;
+}
+
+.project-type {
+  margin-bottom: 12px;
+  color: #536057;
+  font-size: 0.76rem;
+}
+
+.project-card h3 {
+  margin-bottom: 17px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 2.1rem;
+  line-height: 1;
+}
+
+.project-card a {
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.contact {
+  padding: 85px 5%;
+  background: var(--green);
+  color: white;
+  text-align: center;
+}
+
+.contact .eyebrow {
+  color: var(--lime);
+}
+
+.contact h2 {
+  max-width: 650px;
+  margin: 0 auto 15px;
+}
+
+.button-light {
+  background: white;
+  color: var(--ink);
+}
+
+.button-light:hover {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+footer {
+  width: min(1120px, 90%);
+  min-height: 76px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .site-header {
+    min-height: 70px;
+  }
+
+  .site-header nav {
+    gap: 16px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding-top: 45px;
+  }
+
+  .hero-art {
+    min-height: 340px;
+  }
+
+  .section {
+    padding: 65px 0;
+  }
+
+  .about {
+    margin-left: 5%;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card {
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-header nav {
+    gap: 10px;
+    font-size: 0.8rem;
+  }
+
+  .hero h1 {
+    font-size: 2.8rem;
+  }
+
+  footer {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    padding: 18px 0;
+  }
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#home">AM<span>.</span></a>
+
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">Hello, I'm Alex Morgan</p>
+        <h1>I create thoughtful <span>digital experiences.</span></h1>
+        <p class="intro">
+          I'm a web designer and front-end developer who enjoys turning
+          ideas into useful, welcoming websites.
+        </p>
+        <a class="button" href="#projects">Explore my work <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="hero-art" aria-label="Decorative abstract portrait">
+        <div class="art-circle"></div>
+        <div class="art-card">
+          <span class="art-sparkle" aria-hidden="true">✳</span>
+          <p>Design<br>with purpose.</p>
+        </div>
+        <div class="art-caption">Based in Portland, Oregon</div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <p class="eyebrow">A little about me</p>
+      <h2>Good design makes life a little easier.</h2>
+      <p>
+        I bring together clear layouts, accessible code, and a bit of
+        personality. My goal is to make websites that look good and work
+        beautifully on every screen.
+      </p>
+    </section>
+
+    <section class="section projects" id="projects">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Selected work</p>
+          <h2>Recent projects</h2>
+        </div>
+        <span class="project-count">01 — 03</span>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card project-one">
+          <span class="project-type">Brand &amp; Web Design</span>
+          <h3>Good Ground<br>Studio</h3>
+          <a href="#contact" aria-label="Ask about the Good Ground Studio project">View project ↗</a>
+        </article>
+
+        <article class="project-card project-two">
+          <span class="project-type">Web Development</span>
+          <h3>Sunday<br>Market</h3>
+          <a href="#contact" aria-label="Ask about the Sunday Market project">View project ↗</a>
+        </article>
+
+        <article class="project-card project-three">
+          <span class="project-type">Product Design</span>
+          <h3>Little<br>Habit</h3>
+          <a href="#contact" aria-label="Ask about the Little Habit project">View project ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <p class="eyebrow">Have a project in mind?</p>
+      <h2>Let's make something meaningful.</h2>
+      <a class="button button-light" href="mailto:hello@example.com">hello@example.com <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Alex Morgan</p>
+    <p>Designed with care.</p>
+  </footer>
+</body>
+</html>
